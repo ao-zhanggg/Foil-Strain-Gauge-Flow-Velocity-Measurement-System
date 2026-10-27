@@ -47,15 +47,15 @@ const zh = {
   labelActiveKPrefix: '当前生效系统系数 k = ',
 
   // Theoretical parameters
-  paramBeamLength: '梁长 L(mm)',
-  paramBeamWidth: '梁宽 b(mm)',
-  paramBeamThickness: '梁厚 h(mm)',
-  paramYoungsModulus: '模量 E(Pa)',
-  paramDensity: '密度 ρ(kg/m³)',
+  paramBeamLength: '梁长 L (mm)',
+  paramBeamWidth: '梁宽 b (mm)',
+  paramBeamThickness: '梁厚 h (mm)',
+  paramYoungsModulus: '模量 E (Pa)',
+  paramDensity: '密度 ρ (kg/m³)',
   paramDragCoefficient: '阻力系数 Cd',
-  paramBridgeExcitation: '桥压 Eb(V)',
+  paramBridgeExcitation: '桥压 Eb (V)',
   paramGaugeFactor: '应变灵敏度 K',
-  paramAmplifierGain: '运算放大器增益 G',
+  paramAmplifierGain: '放大器增益 G',
 
   // Short parameter names used in validation prompts
   pnameBeamLength: '梁长 L',
@@ -115,7 +115,7 @@ const zh = {
   msgConnectFailed: '连接失败',
   msgServiceNotFound: '未找到目标服务',
   msgGetServicesFailed: '获取服务列表失败',
-  msgHandshakeOk: '握手成功',
+  msgHandshakeOk: '握手成功，开始接收数据',
   msgEnableNotifyFailed: '启用数据通知失败',
   msgCharacteristicNotFound: '未找到目标特征值',
   msgGetCharacteristicsFailed: '获取特征值列表失败'
@@ -224,7 +224,7 @@ const en = {
   msgConnectFailed: 'Connection failed',
   msgServiceNotFound: 'Target service not found',
   msgGetServicesFailed: 'Failed to list services',
-  msgHandshakeOk: 'Handshake succeeded',
+  msgHandshakeOk: 'Handshake succeeded, receiving data',
   msgEnableNotifyFailed: 'Failed to enable notifications',
   msgCharacteristicNotFound: 'Target characteristic not found',
   msgGetCharacteristicsFailed: 'Failed to list characteristics'
