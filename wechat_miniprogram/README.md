@@ -2,6 +2,9 @@
 
 基于微信小程序的蓝牙低功耗（BLE）流速测量仪器。通过连接 ESP32 等单片机硬件，实时接收应变片电桥电压信号，利用物理标定模型计算流体流速。
 
+**完整项目（固件 + 三端上位机 + 原理图/PCB/实测数据）**：<https://github.com/ao-zhanggg/Foil-Strain-Gauge-Flow-Velocity-Measurement-System>
+本仓库只含微信小程序端源码；英文界面术语与 HarmonyOS / Android 两端保持一致。
+
 ## 功能概览
 
 - **BLE 实时通信**：扫描并连接 ESP32 设备，接收电压数据（兼容 ASCII 字符串与 4 字节二进制 float32 两种下位机输出）
@@ -87,3 +90,7 @@ miniprogram/               # 小程序前端
 ## 依赖
 
 - 微信小程序基础库 ≥ 2.20.1
+
+## 许可
+
+本项目以 [CC BY 4.0](LICENSE) 授权：署名后可自由使用、复制、修改与分发（含商业用途）。
