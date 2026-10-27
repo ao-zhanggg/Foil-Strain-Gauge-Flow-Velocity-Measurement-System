@@ -1,0 +1,59 @@
+/* 学术报表观感：拉丁字符 Times New Roman，中文宋体，逐级回落到各系统可用的衬线字体 */
+page { background-color: #f0f2f5; font-family: "Times New Roman", Times, SimSun, STSong, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif; color: #333; }
+.page-container { padding: 20rpx; box-sizing: border-box; }
+.card { background: #fff; border-radius: 16rpx; padding: 30rpx; margin-bottom: 24rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.04); }
+
+/* 顶部标题栏 + 一键切换语言按钮 */
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx; padding: 0 6rpx; }
+.app-title { flex: 1; min-width: 0; font-size: 34rpx; font-weight: bold; color: #1f2937; padding-right: 16rpx; }
+.lang-btn { flex-shrink: 0; background: #eef2ff; color: #3b82f6; border: 2rpx solid #dbe4ff; font-weight: bold; }
+
+.status-row, .row-between { display: flex; justify-content: space-between; align-items: center; }
+.status-indicator { display: flex; align-items: center; font-size: 28rpx; font-weight: bold;}
+.dot { width: 16rpx; height: 16rpx; border-radius: 50%; margin-right: 12rpx; display: inline-block;}
+.green { background-color: #10b981; } .gray { background-color: #9ca3af; }
+.text-blue { color: #3b82f6; } .text-green { color: #10b981; } .text-gray { color: #9ca3af; }
+
+.mini-btn { font-size: 24rpx; padding: 10rpx 24rpx; margin: 0; border-radius: 8rpx; line-height: 1.5; }
+.main-btn { font-size: 32rpx; padding: 20rpx 0; border-radius: 12rpx; font-weight: bold; width: 100%; margin-top: 30rpx;}
+.full-btn { font-size: 28rpx; padding: 16rpx 0; border-radius: 8rpx; width: 100%; margin-top: 20rpx;}
+.btn-blue { background: #3b82f6; color: #fff; } .btn-red { background: #ef4444; color: #fff; }
+.btn-green { background: #10b981; color: #fff; } .btn-purple { background: #8b5cf6; color: #fff; }
+.default { background: #f3f4f6; color: #4b5563; border: 2rpx solid #e5e7eb; font-weight: bold;}
+
+.monitor-row { display: flex; justify-content: space-around; text-align: center; }
+.monitor-item { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.monitor-label { font-size: 28rpx; color: #6b7280; margin-bottom: 10rpx; font-weight: bold;}
+/* 实时读数：沿用衬线字体，tabular-nums 尽量让数字等宽，缓解刷新时的左右抖动 */
+.monitor-value { font-size: 64rpx; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.card-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: 12rpx; row-gap: 6rpx; margin-bottom: 20rpx;}
+.card-title { font-size: 30rpx; font-weight: bold; border-left: 8rpx solid #3b82f6; padding-left: 16rpx; }
+.time-label { font-size: 22rpx; color: #9ca3af; }
+.canvas-wrapper { width: 100%; height: 400rpx; background: #fafafa; border: 2rpx solid #f0f0f0; border-radius: 8rpx;}
+.data-canvas { width: 100%; height: 100%; }
+
+.calib-step { margin-top: 30rpx; padding-top: 20rpx; border-top: 2rpx dashed #e5e7eb; }
+.step-title { font-size: 28rpx; font-weight: bold; color: #4b5563; display: block; margin-bottom: 20rpx; }
+.radio-group { display: flex; justify-content: space-around; flex-wrap: wrap; row-gap: 10rpx; font-size: 28rpx; margin-bottom: 20rpx; font-weight: bold; color:#555;}
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16rpx; }
+.input-item { display: flex; align-items: center; justify-content: space-between; gap: 10rpx; background: #f9fafb; padding: 10rpx 20rpx; border-radius: 8rpx; font-size: 26rpx;}
+.input-label { flex: 1; min-width: 0; }
+.input-item input { width: 120rpx; text-align: right; color: #3b82f6; font-weight: bold;}
+.current-k-display { text-align: center; font-size: 28rpx; color: #10b981; font-weight: bold; margin-top: 20rpx; padding: 16rpx; background: #ecfdf5; border-radius: 8rpx;}
+
+.table-header { display: flex; justify-content: space-around; flex-wrap: wrap; row-gap: 6rpx; font-size: 26rpx; color: #6b7280; margin-bottom: 15rpx; font-weight: bold;}
+.input-row { display: flex; justify-content: space-around; align-items: center; margin-bottom: 15rpx; }
+.point-index { width: 40rpx; height: 40rpx; background: #e5e7eb; color: #4b5563; font-size: 24rpx; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold;}
+.border-input { border: 2rpx solid #d1d5db; border-radius: 8rpx; padding: 6rpx 16rpx; width: 220rpx; text-align: center; color: #3b82f6; font-weight: bold;}
+
+.scan-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.6); z-index: 999; display: flex; justify-content: center; align-items: center; }
+.scan-box { width: 85%; background: #fff; border-radius: 16rpx; padding: 30rpx; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.2); }
+.scan-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx; border-bottom: 2rpx solid #f0f0f0; padding-bottom: 20rpx;}
+.scan-title { font-size: 32rpx; font-weight: bold; color: #333; }
+.device-list { max-height: 500rpx; }
+.device-item { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 0; border-bottom: 2rpx dashed #e5e7eb; }
+.device-name { font-size: 30rpx; font-weight: bold; color: #3b82f6; }
+.device-mac { font-size: 22rpx; color: #9ca3af; margin-top: 6rpx; display: block;}
+.device-rssi { font-size: 26rpx; font-weight: bold;}
+.empty-tip { text-align: center; color: #9ca3af; font-size: 26rpx; padding: 40rpx 0; }

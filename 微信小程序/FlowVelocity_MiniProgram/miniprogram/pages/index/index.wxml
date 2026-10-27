@@ -1,0 +1,110 @@
+<scroll-view class="page-container" scroll-y>
+  <view class="top-bar">
+    <text class="app-title">{{t.screenTitle}}</text>
+    <button class="mini-btn lang-btn" bindtap="toggleLanguage">{{t.switchLanguage}}</button>
+  </view>
+
+  <view class="card">
+    <view class="status-row">
+      <view class="status-indicator">
+        <view class="dot {{deviceConnected ? 'green' : 'gray'}}"></view>
+        <text>{{deviceConnected ? t.deviceConnected : t.deviceNotConnected}}</text>
+      </view>
+      <button class="mini-btn {{deviceConnected ? 'btn-red' : 'btn-blue'}}" bindtap="toggleBluetooth">
+        {{deviceConnected ? t.actionDisconnect : t.actionScanDevices}}
+      </button>
+    </view>
+  </view>
+
+  <view class="card monitor-card">
+    <view class="monitor-row">
+      <view class="monitor-item">
+        <text class="monitor-label">{{t.labelFilteredVoltage}}</text>
+        <text class="monitor-value text-blue">{{voltage}}</text>
+      </view>
+      <view class="monitor-item">
+        <text class="monitor-label">{{t.labelFlowVelocity}}</text>
+        <text class="monitor-value {{isMeasuring ? 'text-green' : 'text-gray'}}">{{isMeasuring ? velocity : '--'}}</text>
+      </view>
+    </view>
+    <button class="main-btn {{isMeasuring ? 'btn-red' : 'btn-green'}}" bindtap="toggleMeasurement" disabled="{{!deviceConnected}}">
+      {{isMeasuring ? t.actionStopMeasurement : t.actionStartMeasurement}}
+    </button>
+  </view>
+
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">{{t.labelVelocityCurve}}</text>
+      <text class="time-label">{{t.labelSlidingWindow}}</text>
+    </view>
+    <view class="canvas-wrapper">
+      <canvas type="2d" id="vtCanvas" class="data-canvas"></canvas>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">{{t.labelCalibrationTitle}}</view>
+    
+    <view class="calib-step">
+      <text class="step-title">{{t.labelZeroPointStep}}</text>
+      <view class="row-between">
+        <text>{{t.labelCurrentU0Prefix}}<text class="text-blue">{{param_u0}}</text>{{t.labelCurrentU0Suffix}}</text>
+        <button class="mini-btn btn-purple" bindtap="calibrateU0">{{t.actionExtractVoltage}}</button>
+      </view>
+    </view>
+
+    <view class="calib-step">
+      <text class="step-title">{{t.labelKStep}}</text>
+      <radio-group class="radio-group" bindchange="switchCalibMode">
+        <label><radio value="theory" checked="{{calibMode === 'theory'}}"/> {{t.radioTheoretical}}</label>
+        <label><radio value="empirical" checked="{{calibMode === 'empirical'}}"/> {{t.radioEmpirical}}</label>
+      </radio-group>
+
+      <view wx:if="{{calibMode === 'theory'}}">
+        <view class="input-grid">
+          <view class="input-item"><text class="input-label">{{t.paramBeamLength}}</text><input type="digit" model:value="{{param_L}}"/></view>
+          <view class="input-item"><text class="input-label">{{t.paramBeamWidth}}</text><input type="digit" model:value="{{param_b}}"/></view>
+          <view class="input-item"><text class="input-label">{{t.paramBeamThickness}}</text><input type="digit" model:value="{{param_h}}"/></view>
+          <view class="input-item"><text class="input-label">{{t.paramYoungsModulus}}</text><input type="digit" model:value="{{param_E}}"/></view>
+          <view class="input-item"><text class="input-label">{{t.paramDensity}}</text><input type="digit" model:value="{{param_rho}}"/></view>
+          <view class="input-item"><text class="input-label">{{t.paramDragCoefficient}}</text><input type="digit" model:value="{{param_Cd}}"/></view>
+          <view class="input-item"><text class="input-label">{{t.paramBridgeExcitation}}</text><input type="digit" model:value="{{param_Ebridge}}"/></view>
+          <view class="input-item"><text class="input-label">{{t.paramGaugeFactor}}</text><input type="digit" model:value="{{param_K}}"/></view>
+          <view class="input-item" style="grid-column: span 2;"><text class="input-label">{{t.paramAmplifierGain}}</text><input type="digit" model:value="{{param_Gain}}"/></view>
+        </view>
+        <button class="full-btn btn-blue" bindtap="calcTheoreticalK">{{t.actionGenerateK}}</button>
+      </view>
+
+      <view wx:if="{{calibMode === 'empirical'}}">
+        <view class="table-header">
+          <text>{{t.labelReferenceVelocity}}</text>
+          <text>{{t.labelMeasuredVoltage}}</text>
+        </view>
+        <view class="input-row" wx:for="{{empiricalPoints}}" wx:key="index">
+          <view class="point-index">{{index + 1}}</view>
+          <input class="border-input" type="digit" placeholder="{{t.placeholderVelocity}}" value="{{item.v}}" data-index="{{index}}" data-field="v" bindinput="onInputEmpirical" />
+          <input class="border-input" type="digit" placeholder="{{t.placeholderVoltage}}" value="{{item.u}}" data-index="{{index}}" data-field="u" bindinput="onInputEmpirical" />
+        </view>
+        <button class="full-btn btn-blue" bindtap="calcEmpiricalFit">{{t.actionFitK}}</button>
+      </view>
+      <view class="current-k-display">{{t.labelActiveKPrefix}}<text>{{param_k}}</text></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <button class="full-btn default" bindtap="exportData">{{t.actionExportCsv}}</button>
+  </view>
+</scroll-view>
+
+<view class="scan-modal" wx:if="{{isScanning}}">
+  <view class="scan-box">
+    <view class="scan-header"><text class="scan-title">{{t.dialogSelectDevice}}</text><button class="mini-btn default" bindtap="stopScan">{{t.actionCancel}}</button></view>
+    <scroll-view scroll-y class="device-list">
+      <view class="device-item" wx:for="{{deviceList}}" wx:key="deviceId" bindtap="selectDevice" data-id="{{item.deviceId}}">
+        <view><view class="device-name">{{item.name}}</view><text class="device-mac">{{item.deviceId}}</text></view>
+        <text class="device-rssi {{item.RSSI > -60 ? 'text-green' : 'text-gray'}}">{{item.RSSI}} dBm</text>
+      </view>
+      <view wx:if="{{deviceList.length === 0}}" class="empty-tip"><text>{{t.msgSearchingDevices}}</text></view>
+    </scroll-view>
+  </view>
+</view>

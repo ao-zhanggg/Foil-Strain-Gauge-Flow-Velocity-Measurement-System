@@ -1,0 +1,43 @@
+# Windows
+[Dd]esktop.ini
+Thumbs.db
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+
+# Node.js
+node_modules/
+
+# WeChat Mini Program
+miniprogram_npm/
+project.private.config.json
+
+# Cloud Functions
+cloudfunctions/*/node_modules/
+cloudfunctions/*/.env
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local env & secrets
+.env.local
+.env.*.local
+
+# CodeBuddy / AI 编辑器工具产物（不入库）
+.codebuddy/
+CODEBUDDY.md
+codebuddy-plugin/
+.mcp.json
+.rules/
+rules/
+
+# Build & logs
+*.log
