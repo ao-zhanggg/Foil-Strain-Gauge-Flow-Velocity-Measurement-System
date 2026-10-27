@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">Flow_Velocity_Measurement_System</string>
+
+    <!-- 顶部标题栏 -->
+    <string name="screen_title">流速测量系统</string>
+    <string name="switch_language">English</string>
+
+    <!-- 连接状态 -->
+    <string name="device_connected">已连接</string>
+    <string name="device_not_connected">待连接</string>
+    <string name="action_disconnect">断开</string>
+    <string name="action_scan_devices">扫描设备</string>
+    <string name="msg_permission_required">需要蓝牙和位置权限</string>
+    <string name="msg_device_connected">设备已连接</string>
+
+    <!-- 实时监测 -->
+    <string name="label_filtered_voltage">实时滤波电压 (V)</string>
+    <string name="label_flow_velocity">流速 (m/s)</string>
+    <string name="action_stop_measurement">■ 停止数据采集</string>
+    <string name="action_start_measurement">▶ 开始测量记录</string>
+
+    <!-- 图表 -->
+    <string name="label_velocity_curve">流速实时动态曲线 (v-t)</string>
+    <string name="label_sliding_window">滑动窗口: 15秒</string>
+
+    <!-- 核心系统标定 -->
+    <string name="label_calibration_title">核心系统标定 (U = k·v² + U₀)</string>
+    <string name="label_zero_point_step">1. 零点 U₀ 提取 (静态底噪)</string>
+    <string name="label_current_u0">当前 U₀: %1$s V</string>
+    <string name="action_extract_voltage">提取当前电压</string>
+    <string name="label_k_step">2. 综合响应系数 k 标定</string>
+    <string name="radio_theoretical">理论参数法</string>
+    <string name="radio_empirical">多点拟合法</string>
+    <string name="action_generate_k">生成理论系数值 k</string>
+    <string name="action_fit_k">最小二乘法拟合系统 k</string>
+    <string name="label_active_k">当前生效系统系数 k = %1$s</string>
+
+    <!-- 理论参数 -->
+    <string name="param_beam_length">梁长 L(mm)</string>
+    <string name="param_beam_width">梁宽 b(mm)</string>
+    <string name="param_beam_thickness">梁厚 h(mm)</string>
+    <string name="param_youngs_modulus">模量 E(Pa)</string>
+    <string name="param_density">密度 ρ(kg/m³)</string>
+    <string name="param_drag_coefficient">阻力系数 Cd</string>
+    <string name="param_bridge_excitation">桥压 Eb(V)</string>
+    <string name="param_gauge_factor">应变灵敏度 K</string>
+    <string name="param_amplifier_gain">运算放大器增益 G</string>
+
+    <!-- 多点拟合 -->
+    <string name="label_reference_velocity">标准流速 v (m/s)</string>
+    <string name="label_measured_voltage">实测电压 U (V)</string>
+
+    <!-- 设备选择 -->
+    <string name="dialog_select_device">请选择您的采集设备</string>
+    <string name="msg_searching_devices">正在搜索附近的蓝牙设备...</string>
+    <string name="action_cancel">取消</string>
+
+    <!-- 数据导出 -->
+    <string name="action_export_csv">导出时间轴记录数据 (CSV)</string>
+    <string name="csv_col_time">时间(s)</string>
+    <string name="csv_col_velocity">流速(m/s)</string>
+    <string name="export_time_pattern">MM月dd日_HH时mm分</string>
+    <string name="export_file_name">物理流速数据_%1$s.csv</string>
+    <string name="msg_exported_to">已导出到: %1$s</string>
+    <string name="share_csv_title">分享 CSV 文件</string>
+    <string name="msg_export_failed">导出失败</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 仪表盘背景 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,25c-15.46,0-28,12.54-28,28c0,5.77,1.75,11.13,4.74,15.58l3.29-3.29C31.7,62.24,30.5,58.26,30.5,54 c0-12.98,10.52-23.5,23.5-23.5S77.5,41.02,77.5,54c0,4.26-1.2,8.24-3.53,11.29l3.29,3.29C80.25,64.13,82,58.77,82,53 C82,37.54,69.46,25,54,25z" />
+    <!-- 流速波浪 -->
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M25,75c10,0,10-5,20-5s10,5,20,5s10-5,20-5v10H25V75z" />
+    <!-- 指针 -->
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M54,54m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M53,35h2v20h-2z"
+        android:rotation="45"
+        android:pivotX="54"
+        android:pivotY="54" />
+</vector>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English interface text.
+    Terminology follows "From Principle to Application: Teaching Implementation of a
+    Foil Strain Gauge Flow Velocity Measurement System Based on a Cantilever Sensor
+    and Mobile Visualization" (English paper, APS format).
+-->
+<resources>
+    <string name="app_name">Flow_Velocity_Measurement_System</string>
+
+    <!-- Top bar -->
+    <string name="screen_title">Flow Velocity Measurement System</string>
+    <string name="switch_language">中文</string>
+
+    <!-- Connection -->
+    <string name="device_connected">Connected</string>
+    <string name="device_not_connected">Not Connected</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_scan_devices">Scan Devices</string>
+    <string name="msg_permission_required">Bluetooth and location permissions are required</string>
+    <string name="msg_device_connected">Device connected</string>
+
+    <!-- Real-time monitoring -->
+    <string name="label_filtered_voltage">Real-time Filtered Voltage (V)</string>
+    <string name="label_flow_velocity">Flow Velocity (m/s)</string>
+    <string name="action_stop_measurement">■ Stop Data Acquisition</string>
+    <string name="action_start_measurement">▶ Start Measurement Recording</string>
+
+    <!-- Chart -->
+    <string name="label_velocity_curve">Real-time Velocity Curve (v–t)</string>
+    <string name="label_sliding_window">Sliding Window: 15 s</string>
+
+    <!-- System calibration -->
+    <string name="label_calibration_title">System Calibration (U = k·v² + U₀)</string>
+    <string name="label_zero_point_step">1. Zero-point U₀ Extraction (Static Offset)</string>
+    <string name="label_current_u0">Current U₀: %1$s V</string>
+    <string name="action_extract_voltage">Extract Current Voltage</string>
+    <string name="label_k_step">2. Sensitivity Coefficient k Calibration</string>
+    <string name="radio_theoretical">Theoretical Parameter Method</string>
+    <string name="radio_empirical">Multipoint Least-squares Fitting</string>
+    <string name="action_generate_k">Generate Theoretical Coefficient k</string>
+    <string name="action_fit_k">Least-squares Fit of System k</string>
+    <string name="label_active_k">Active System Coefficient k = %1$s</string>
+
+    <!-- Theoretical parameters -->
+    <string name="param_beam_length">Beam Length L (mm)</string>
+    <string name="param_beam_width">Beam Width b (mm)</string>
+    <string name="param_beam_thickness">Beam Thickness h (mm)</string>
+    <string name="param_youngs_modulus">Young\'s Modulus E (Pa)</string>
+    <string name="param_density">Density ρ (kg/m³)</string>
+    <string name="param_drag_coefficient">Drag Coefficient Cd</string>
+    <string name="param_bridge_excitation">Bridge Excitation Voltage Eb (V)</string>
+    <string name="param_gauge_factor">Gauge Factor Ks</string>
+    <string name="param_amplifier_gain">Amplifier Gain G</string>
+
+    <!-- Multipoint fitting -->
+    <string name="label_reference_velocity">Reference Velocity v (m/s)</string>
+    <string name="label_measured_voltage">Measured Voltage U (V)</string>
+
+    <!-- Device selection -->
+    <string name="dialog_select_device">Please Select Your Acquisition Device</string>
+    <string name="msg_searching_devices">Searching for nearby Bluetooth devices...</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Data export -->
+    <string name="action_export_csv">Export Time-series Data (CSV)</string>
+    <string name="csv_col_time">Time (s)</string>
+    <string name="csv_col_velocity">Flow Velocity (m/s)</string>
+    <string name="export_time_pattern">MM-dd_HH-mm</string>
+    <string name="export_file_name">Flow_Velocity_Data_%1$s.csv</string>
+    <string name="msg_exported_to">Exported to: %1$s</string>
+    <string name="share_csv_title">Share CSV File</string>
+    <string name="msg_export_failed">Export Failed</string>
+</resources>

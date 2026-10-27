@@ -1,0 +1,6 @@
+pump_level,reference_speed_mps,measured_voltage_v
+1,2.25,2.2219
+5,2.48,2.3774
+10,2.76,2.5979
+15,3.08,2.8434
+20,3.55,3.2741
