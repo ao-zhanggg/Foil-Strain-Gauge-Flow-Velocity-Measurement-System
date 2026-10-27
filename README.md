@@ -10,7 +10,7 @@ A teaching-oriented instrument that measures water flow velocity with a foil str
 | `wechat_miniprogram/` | WeChat Mini Program client (source tree, open with WeChat DevTools) |
 | `harmonyos_app/` | HarmonyOS client written in ArkTS (DevEco Studio project) |
 | `android_app/` | Android client written in Kotlin (Android Studio project) |
-| `docs/` | Circuit schematic, bill of materials and measured data records |
+| `docs/` | Circuit schematic, PCB layout, 3D board preview, bill of materials and measured data records |
 
 ## Firmware <-> client link
 
@@ -36,6 +36,8 @@ U = k * v^2 + U0
 
 - `docs/calibration_points.csv` - five reference points used to fit `k` and `U0`
 - `docs/validation_data_20points.csv` - twenty pump levels with reference velocity, measured velocity and relative error
+- `docs/pcb_layout.pdf` - PCB fabrication drawing of the signal-conditioning board
+- `docs/pcb_3d_preview.png` - 3D preview of the assembled board
 
 All three clients ship bilingual interfaces; the English wording follows the APS-style terminology used in the accompanying paper, so the wording is identical across platforms.
 
