@@ -157,7 +157,8 @@ Page({
     wx.createSelectorQuery().select('#vtCanvas').fields({ node: true, size: true }).exec((res) => {
       if (!res[0]) return;
       const canvas = res[0].node; const ctx = canvas.getContext('2d');
-      const dpr = wx.getSystemInfoSync().pixelRatio;
+      // getSystemInfoSync 已废弃，优先用 wx.getWindowInfo 取 pixelRatio
+      const dpr = wx.getWindowInfo ? wx.getWindowInfo().pixelRatio : wx.getSystemInfoSync().pixelRatio;
       canvas.width = res[0].width * dpr; canvas.height = res[0].height * dpr;
       ctx.scale(dpr, dpr); this.canvasWidth = res[0].width; this.canvasHeight = res[0].height;
       this.ctx = ctx; this.drawChart(); 
@@ -211,6 +212,9 @@ Page({
                 wx.showToast({ title: this.dict().msgNoDeviceRetry, icon: 'none' });
               }
             }, 15000); // 15秒超时自动停止扫描
+            // 只注册一次：重复注册会导致同一台设备被处理多次
+            if (this._deviceFoundBound) return;
+            this._deviceFoundBound = true;
             wx.onBluetoothDeviceFound((res) => {
               let list = this.data.deviceList;
               for (let device of res.devices) {
@@ -273,6 +277,8 @@ Page({
 
   // 设备侧主动断开时也要把界面拉回未连接状态，否则会一直显示"已连接"
   watchConnectionState() {
+    if (this._stateBound) return;
+    this._stateBound = true;
     wx.onBLEConnectionStateChange((res) => {
       if (this.deviceId && res.deviceId === this.deviceId && !res.connected) {
         this.setData({ deviceConnected: false, deviceConnecting: false, isMeasuring: false });
@@ -360,6 +366,9 @@ Page({
   },
 
   onDataReceive() {
+    // 重连后会再次走到这里，重复注册会让同一帧数据被解析两次
+    if (this._valueChangeBound) return;
+    this._valueChangeBound = true;
     wx.onBLECharacteristicValueChange((res) => {
       let rawFloat = this.parseVoltage(res.value);
       if (rawFloat === null) return; // 容错拦截
