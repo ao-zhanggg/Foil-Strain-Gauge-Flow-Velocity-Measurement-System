@@ -265,8 +265,8 @@ function normalize(lang) {
 /** Language reported by the system, used as the default before any choice. */
 function systemLanguage() {
   try {
-    const info = wx.getAppBaseInfo ? wx.getAppBaseInfo() : wx.getSystemInfoSync();
-    return info && info.language ? info.language : LANG_ZH;
+    const info = (wx.getAppBaseInfo && wx.getAppBaseInfo()) || {};
+    return info.language || LANG_ZH;
   } catch (e) {
     return LANG_ZH;
   }

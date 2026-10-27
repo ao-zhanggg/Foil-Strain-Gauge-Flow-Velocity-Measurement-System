@@ -157,8 +157,8 @@ Page({
     wx.createSelectorQuery().select('#vtCanvas').fields({ node: true, size: true }).exec((res) => {
       if (!res[0]) return;
       const canvas = res[0].node; const ctx = canvas.getContext('2d');
-      // getSystemInfoSync 已废弃，优先用 wx.getWindowInfo 取 pixelRatio
-      const dpr = wx.getWindowInfo ? wx.getWindowInfo().pixelRatio : wx.getSystemInfoSync().pixelRatio;
+      // 取不到 pixelRatio 时退化为 1（画布仍可绘制，仅清晰度降低）
+      const dpr = (wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 1;
       canvas.width = res[0].width * dpr; canvas.height = res[0].height * dpr;
       ctx.scale(dpr, dpr); this.canvasWidth = res[0].width; this.canvasHeight = res[0].height;
       this.ctx = ctx; this.drawChart(); 
