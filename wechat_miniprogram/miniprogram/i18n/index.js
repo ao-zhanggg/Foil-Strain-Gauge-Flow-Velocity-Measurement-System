@@ -20,6 +20,7 @@ const zh = {
   // Connection
   deviceConnected: '已连接',
   deviceNotConnected: '待连接',
+  deviceConnecting: '连接中...',
   actionDisconnect: '断开',
   actionScanDevices: '扫描设备',
 
@@ -87,6 +88,12 @@ const zh = {
   msgNoData: '暂无测量数据',
   msgExporting: '正在导出CSV...',
   msgCsvGenerateFailed: 'CSV生成失败',
+  msgCsvGenerateFailedDetail: 'CSV 生成失败: {0}',
+  msgExportSuccessTitle: '导出成功',
+  msgExportSuccessContent: 'CSV 已保存至应用沙盒:\n{0}\n\n可点击「复制数据」后粘贴到电脑表格中。',
+  actionCopyData: '复制数据',
+  msgCopied: 'CSV 内容已复制到剪贴板',
+  msgCopyFailed: '复制失败: {0}',
 
   // Console logs printed by app.js when the legacy cloud capability misfires
   logSdkTooOld: '请使用 2.2.3 或以上的基础库以使用云能力',
@@ -110,13 +117,20 @@ const zh = {
   msgStartRecording: '开始采集记录',
   msgNoDeviceRetry: '未发现设备，请重试',
   msgScanStartFailed: '启动扫描失败',
+  msgScanStartFailedDetail: '启动扫描失败: {0}',
   msgEnableBluetooth: '请开启手机蓝牙',
+  msgEnablingBluetooth: '正在开启蓝牙，请稍后重试',
   msgConnecting: '连接设备中...',
+  msgConnectingTo: '正在连接 {0} ...',
   msgConnectFailed: '连接失败',
+  msgConnectFailedDetail: '连接失败: {0}',
+  msgDisconnected: '已断开连接',
+  msgDeviceDisconnected: '设备连接已断开',
   msgServiceNotFound: '未找到目标服务',
   msgGetServicesFailed: '获取服务列表失败',
   msgHandshakeOk: '握手成功，开始接收数据',
   msgEnableNotifyFailed: '启用数据通知失败',
+  msgEnableNotifyFailedDetail: '启用数据通知失败: {0}',
   msgCharacteristicNotFound: '未找到目标特征值',
   msgGetCharacteristicsFailed: '获取特征值列表失败'
 };
@@ -129,6 +143,7 @@ const en = {
   // Connection
   deviceConnected: 'Connected',
   deviceNotConnected: 'Not Connected',
+  deviceConnecting: 'Connecting...',
   actionDisconnect: 'Disconnect',
   actionScanDevices: 'Scan Devices',
 
@@ -196,6 +211,12 @@ const en = {
   msgNoData: 'No measurement data yet',
   msgExporting: 'Exporting CSV...',
   msgCsvGenerateFailed: 'Failed to generate CSV',
+  msgCsvGenerateFailedDetail: 'Failed to generate CSV: {0}',
+  msgExportSuccessTitle: 'Export Succeeded',
+  msgExportSuccessContent: 'CSV saved to the app sandbox:\n{0}\n\nTap "Copy Data" and paste it into a spreadsheet on your computer.',
+  actionCopyData: 'Copy Data',
+  msgCopied: 'CSV content copied to clipboard',
+  msgCopyFailed: 'Copy failed: {0}',
 
   // Console logs printed by app.js when the legacy cloud capability misfires
   logSdkTooOld: 'Please use base library 2.2.3 or above for cloud capabilities',
@@ -219,13 +240,20 @@ const en = {
   msgStartRecording: 'Recording started',
   msgNoDeviceRetry: 'No device found, please retry',
   msgScanStartFailed: 'Failed to start scanning',
+  msgScanStartFailedDetail: 'Failed to start scanning: {0}',
   msgEnableBluetooth: 'Please turn on Bluetooth',
+  msgEnablingBluetooth: 'Enabling Bluetooth, please retry shortly',
   msgConnecting: 'Connecting to device...',
+  msgConnectingTo: 'Connecting to {0} ...',
   msgConnectFailed: 'Connection failed',
+  msgConnectFailedDetail: 'Connection failed: {0}',
+  msgDisconnected: 'Disconnected',
+  msgDeviceDisconnected: 'Device connection lost',
   msgServiceNotFound: 'Target service not found',
   msgGetServicesFailed: 'Failed to list services',
   msgHandshakeOk: 'Handshake succeeded, receiving data',
   msgEnableNotifyFailed: 'Failed to enable notifications',
+  msgEnableNotifyFailedDetail: 'Failed to enable notifications: {0}',
   msgCharacteristicNotFound: 'Target characteristic not found',
   msgGetCharacteristicsFailed: 'Failed to list characteristics'
 };

@@ -3,7 +3,7 @@ const i18n = require('../../i18n/index.js');
 
 Page({
   data: {
-    deviceConnected: false, isMeasuring: false, isScanning: false,
+    deviceConnected: false, deviceConnecting: false, isMeasuring: false, isScanning: false,
     voltage: "0.0000", velocity: "0.000",
 
     // 界面语言 'zh' | 'en'；t 为当前语言文案表，WXML 通过 {{t.xxx}} 读取
@@ -228,13 +228,18 @@ Page({
               this.setData({ deviceList: list });
             });
           },
-          fail: () => {
+          fail: (err) => {
             this.setData({ isScanning: false });
-            wx.showToast({ title: this.dict().msgScanStartFailed, icon: 'none' });
+            wx.showToast({ title: i18n.fmt(this.dict().msgScanStartFailedDetail, (err && err.errMsg) || ''), icon: 'none' });
           }
         });
       },
-      fail: () => { this.setData({ isScanning: false }); wx.showToast({ title: this.dict().msgEnableBluetooth, icon: 'none' }); }
+      fail: (err) => {
+        this.setData({ isScanning: false });
+        // errCode 10001：适配器正在开启/不可用，此时提示"稍后重试"比"请开启蓝牙"更准确
+        const title = (err && err.errCode === 10001) ? this.dict().msgEnablingBluetooth : this.dict().msgEnableBluetooth;
+        wx.showToast({ title, icon: 'none' });
+      }
     });
   },
 
@@ -246,15 +251,33 @@ Page({
 
   selectDevice(e) {
     this.deviceId = e.currentTarget.dataset.id;
+    const picked = this.data.deviceList.filter(d => d.deviceId === this.deviceId)[0];
+    const name = (picked && picked.name) || this.deviceId;
     this.stopScan(); 
-    wx.showLoading({ title: this.dict().msgConnecting });
+    this.setData({ deviceConnecting: true });
+    wx.showLoading({ title: i18n.fmt(this.dict().msgConnectingTo, name) });
     wx.createBLEConnection({
       deviceId: this.deviceId,
       success: () => {
-        this.setData({ deviceConnected: true });
+        this.setData({ deviceConnected: true, deviceConnecting: false });
+        this.watchConnectionState();
         setTimeout(() => { this.getServices(); }, 600); // 必须延迟以兼容 iOS 蓝牙枚举逻辑
       },
-      fail: () => { wx.hideLoading(); wx.showToast({ title: this.dict().msgConnectFailed, icon: 'none' }); }
+      fail: (err) => {
+        wx.hideLoading();
+        this.setData({ deviceConnecting: false });
+        wx.showToast({ title: i18n.fmt(this.dict().msgConnectFailedDetail, (err && err.errMsg) || ''), icon: 'none' });
+      }
+    });
+  },
+
+  // 设备侧主动断开时也要把界面拉回未连接状态，否则会一直显示"已连接"
+  watchConnectionState() {
+    wx.onBLEConnectionStateChange((res) => {
+      if (this.deviceId && res.deviceId === this.deviceId && !res.connected) {
+        this.setData({ deviceConnected: false, deviceConnecting: false, isMeasuring: false });
+        wx.showToast({ title: this.dict().msgDeviceDisconnected, icon: 'none' });
+      }
     });
   },
 
@@ -295,7 +318,7 @@ Page({
           wx.notifyBLECharacteristicValueChange({
             state: true, deviceId: this.deviceId, serviceId: actualServiceId, characteristicId: actualCharId,
             success: () => this.onDataReceive(),
-            fail: () => wx.showToast({ title: this.dict().msgEnableNotifyFailed, icon: 'none' })
+            fail: (err) => wx.showToast({ title: i18n.fmt(this.dict().msgEnableNotifyFailedDetail, (err && err.errMsg) || ''), icon: 'none' })
           });
         } else {
           wx.hideLoading();
@@ -329,9 +352,11 @@ Page({
 
   disconnectDevice() {
     clearTimeout(this._scanTimer);
+    const wasConnected = this.data.deviceConnected;
     if(this.deviceId) wx.closeBLEConnection({ deviceId: this.deviceId });
     wx.closeBluetoothAdapter(); // 强制清空微信缓存，保证下次必能搜到设备
-    this.setData({ deviceConnected: false, isMeasuring: false, voltage: "0.0000", velocity: "0.000" });
+    this.setData({ deviceConnected: false, deviceConnecting: false, isMeasuring: false, voltage: "0.0000", velocity: "0.000" });
+    if (wasConnected) wx.showToast({ title: this.dict().msgDisconnected, icon: 'none' });
   },
 
   onDataReceive() {
@@ -360,14 +385,20 @@ Page({
   // ==========================================
   // 4. 数据文件沙盒直出
   // ==========================================
+  buildCsv() {
+    const t = this.dict();
+    let csvContent = '\ufeff' + t.csvColTime + ',' + t.csvColVelocity + '\n';
+    this.data.historyData.forEach(item => { csvContent += `${item.t.toFixed(3)},${item.v}\n`; });
+    return csvContent;
+  },
+
   exportData() {
     const data = this.data.historyData;
     if (data.length === 0) return wx.showToast({ title: this.dict().msgNoData, icon: 'none' });
 
     const t = this.dict();
     wx.showLoading({ title: t.msgExporting });
-    let csvContent = '\ufeff' + t.csvColTime + ',' + t.csvColVelocity + '\n';
-    data.forEach(item => { csvContent += `${item.t.toFixed(3)},${item.v}\n`; });
+    const csvContent = this.buildCsv();
 
     const fs = wx.getFileSystemManager(), now = new Date();
     const timeStr = i18n.formatExportTime(now, this.data.lang);
@@ -378,9 +409,31 @@ Page({
       filePath: filePath, data: csvContent, encoding: 'utf8',
       success: () => {
         wx.hideLoading();
-        wx.shareFileMessage({ filePath: filePath, fileName: fileName });
+        wx.showModal({
+          title: t.msgExportSuccessTitle,
+          content: i18n.fmt(t.msgExportSuccessContent, fileName),
+          cancelText: t.actionCopyData,   // 左键：复制到剪贴板
+          confirmText: t.msgConfirm,      // 右键：直接分享文件
+          success: (res) => {
+            if (res.cancel) this.copyData();
+            else wx.shareFileMessage({ filePath: filePath, fileName: fileName });
+          }
+        });
       },
-      fail: () => { wx.hideLoading(); wx.showToast({ title: this.dict().msgCsvGenerateFailed, icon: 'none' }); }
+      fail: (err) => {
+        wx.hideLoading();
+        wx.showToast({ title: i18n.fmt(t.msgCsvGenerateFailedDetail, (err && err.errMsg) || ''), icon: 'none' });
+      }
+    });
+  },
+
+  copyData() {
+    if (this.data.historyData.length === 0) return wx.showToast({ title: this.dict().msgNoData, icon: 'none' });
+    const t = this.dict();
+    wx.setClipboardData({
+      data: this.buildCsv(),
+      success: () => wx.showToast({ title: t.msgCopied, icon: 'success' }),
+      fail: (err) => wx.showToast({ title: i18n.fmt(t.msgCopyFailed, (err && err.errMsg) || ''), icon: 'none' })
     });
   }
 });

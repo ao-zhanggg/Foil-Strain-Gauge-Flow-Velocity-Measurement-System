@@ -7,8 +7,8 @@
   <view class="card">
     <view class="status-row">
       <view class="status-indicator">
-        <view class="dot {{deviceConnected ? 'green' : 'gray'}}"></view>
-        <text>{{deviceConnected ? t.deviceConnected : t.deviceNotConnected}}</text>
+        <view class="dot {{deviceConnected ? 'green' : (deviceConnecting ? 'green' : 'gray')}}"></view>
+        <text>{{deviceConnected ? t.deviceConnected : (deviceConnecting ? t.deviceConnecting : t.deviceNotConnected)}}</text>
       </view>
       <button class="mini-btn {{deviceConnected ? 'btn-red' : 'btn-blue'}}" bindtap="toggleBluetooth">
         {{deviceConnected ? t.actionDisconnect : t.actionScanDevices}}
