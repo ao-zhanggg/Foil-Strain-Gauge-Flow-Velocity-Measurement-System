@@ -64,6 +64,8 @@ Packaged source trees are attached to releases as `wechat_miniprogram.zip`, `har
 
 A debug APK built from `android_app/` is attached as `android_app-debug.apk` (sideload only, not a store build).
 
+An **unsigned** HarmonyOS package built from `harmonyos_app/` is attached as `harmonyos_app-debug-unsigned.hap`; sign it with your own HarmonyOS certificate in DevEco Studio before installing.
+
 ---
 
 <a name="中文"></a>
@@ -122,3 +124,5 @@ U = k * v^2 + U0
 打包后的源码随 Release 附件分发：`wechat_miniprogram.zip`、`harmonyos_app.zip`、`android_app.zip`。
 
 另外附有 `android_app-debug.apk`（由 `android_app/` 构建的调试包，仅供直接安装测试，非商店正式包）。
+
+另附 `harmonyos_app-debug-unsigned.hap`（由 `harmonyos_app/` 构建的**未签名**包，安装前需在 DevEco Studio 用自己的证书签名）。
