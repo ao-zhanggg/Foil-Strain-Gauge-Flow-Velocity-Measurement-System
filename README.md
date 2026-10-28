@@ -62,6 +62,8 @@ All three clients ship bilingual interfaces; the English wording follows the APS
 
 Packaged source trees are attached to releases as `wechat_miniprogram.zip`, `harmonyos_app.zip` and `android_app.zip`.
 
+A debug APK built from `android_app/` is attached as `android_app-debug.apk` (sideload only, not a store build).
+
 ---
 
 <a name="中文"></a>
@@ -118,3 +120,5 @@ U = k * v^2 + U0
 ### 发布
 
 打包后的源码随 Release 附件分发：`wechat_miniprogram.zip`、`harmonyos_app.zip`、`android_app.zip`。
+
+另外附有 `android_app-debug.apk`（由 `android_app/` 构建的调试包，仅供直接安装测试，非商店正式包）。
