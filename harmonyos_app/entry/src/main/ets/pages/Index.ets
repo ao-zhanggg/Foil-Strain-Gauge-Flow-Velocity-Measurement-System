@@ -811,7 +811,7 @@ struct Index {
                 .fontWeight(FontWeight.Bold)
                 .fontColor('#4b5563')
 
-              Flex({ wrap: FlexWrap.Wrap, alignItems: ItemAlign.Center }) {
+              Flex({ wrap: FlexWrap.Wrap, alignItems: ItemAlign.Center, justifyContent: FlexAlign.SpaceAround }) {
                 Row({ space: 6 }) {
                   Radio({ value: 'theory', group: 'calib' })
                     .checked(this.calibMode === 'theory')
@@ -843,7 +843,6 @@ struct Index {
                 }
                 .margin({ bottom: 6 })
               }
-              .justifyContent(FlexAlign.SpaceAround)
 
               if (this.calibMode === 'theory') {
                 Grid() {
